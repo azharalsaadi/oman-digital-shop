@@ -1,0 +1,23 @@
+<nav class="nav">
+  <a routerLink="/" class="brand">🛒 Oman Digital Shop</a>
+
+  <div class="links">
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/categories" routerLinkActive="active">Categories</a>
+
+    <a routerLink="/cart">
+      🛒 Cart
+      @if ((cartService.cart$ | async)?.totalItems; as count) {
+        <span class="badge">{{ count }}</span>
+      }
+    </a>
+
+    @if (authService.currentUser$ | async; as user) {
+      <span class="hello">Hello, {{ user.firstName }}</span>
+      <button class="btn" (click)="authService.logout()">Logout</button>
+    } @else {
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register" class="btn-link">Register</a>
+    }
+  </div>
+</nav>
